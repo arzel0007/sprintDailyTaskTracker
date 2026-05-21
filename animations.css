@@ -1,0 +1,693 @@
+/* ============================================================
+   ANIMATION TIMING GUIDE
+   - Entrance (pages, modals, panels): 250ms
+   - Exit: 150ms
+   - Feedback (press, hover, toggle): 50ms
+   - Attention (errors, alerts): 500-800ms with bounce
+   - Stagger: 50ms between items
+   ============================================================ */
+
+/* Base timing function */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================================
+   ENTRANCE - 250ms
+   Pages, modals, panels, tab content
+   ============================================================ */
+
+/* Page load */
+body {
+    animation: fadeIn 250ms ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Tab content transitions */
+.tab-content {
+    animation: slideIn 250ms ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal entrance - 250ms flip */
+.modal {
+    animation: fadeInModal 250ms ease-out;
+    perspective: 1200px;
+}
+
+.modal-content {
+    animation: flipInModal 250ms ease-out;
+    transform-origin: center center;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes flipInModal {
+    from {
+        opacity: 0;
+        transform: rotateX(-80deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateX(0deg);
+    }
+}
+
+/* Sidebar panel - 250ms */
+.sidebar {
+    transition: left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container {
+    transition: margin-left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Autocomplete dropdown - 250ms */
+.autocomplete-dropdown {
+    animation: dropdownSlide 250ms ease-out;
+}
+
+@keyframes dropdownSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   EXIT - 150ms
+   Closing, removing, hiding
+   ============================================================ */
+
+/* Remove button reveal/hide */
+.remove-btn {
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.activity-row:hover .remove-btn,
+.todo-item:hover .todo-remove {
+    opacity: 1;
+    transition: opacity 150ms ease;
+}
+
+/* ============================================================
+   FEEDBACK - 50ms (Doherty threshold)
+   Press, hover, toggle - feels instant
+   ============================================================ */
+
+/* Button press */
+.btn,
+.nav-btn,
+.add-activity-btn,
+.add-btn,
+.create-sprint-btn {
+    transition: transform 50ms ease, box-shadow 50ms ease, background 50ms ease;
+}
+
+.btn:hover,
+.nav-btn:hover,
+.add-activity-btn:hover,
+.add-btn:hover,
+.create-sprint-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 82, 204, 0.2);
+}
+
+.btn:active,
+.nav-btn:active,
+.create-sprint-btn:active {
+    transform: translateY(0);
+    transition: transform 50ms ease;
+}
+
+/* Form input focus - 50ms */
+.activity-input:focus,
+.start-time:focus,
+.end-time:focus,
+.todo-activity:focus,
+.todo-notes:focus {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+    transition: all 50ms ease;
+}
+
+/* Card hover - 50ms */
+.summary-card,
+.day-column,
+.analytics-card {
+    transition: transform 50ms ease, box-shadow 50ms ease;
+}
+
+.summary-card:hover,
+.day-column:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Activity row hover - 50ms */
+.activity-row {
+    transition: background 50ms ease, box-shadow 50ms ease;
+}
+
+.activity-row:hover {
+    background: var(--th-bg-hover);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Checkbox toggle - 50ms */
+input[type="checkbox"] {
+    transition: transform 50ms ease;
+}
+
+/* Sprint dropdown focus - 50ms */
+.sprint-select-compact {
+    transition: box-shadow 50ms ease;
+}
+
+.sprint-select-compact:focus {
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+}
+
+/* Week item hover - 50ms */
+.week-item-clean,
+.week-item-compact {
+    transition: border-color 50ms ease, background 50ms ease;
+}
+
+.week-item-clean:hover {
+    border-color: var(--th-accent-success);
+    background: var(--th-accent-success-bg);
+}
+
+/* Week item enhanced hover - 50ms */
+.week-item-enhanced {
+    transition: transform 50ms ease, box-shadow 50ms ease;
+}
+
+.week-item-enhanced:hover {
+    transform: translateX(4px);
+    box-shadow: -3px 0 0 0 var(--th-accent-success);
+}
+
+/* Nav items hover - 50ms */
+.nav-item,
+.tab,
+.autocomplete-item {
+    transition: transform 50ms ease;
+}
+
+.nav-item:hover,
+.tab:hover,
+.autocomplete-item:hover {
+    transform: translateX(4px);
+}
+
+/* Color value transitions - 50ms */
+.total-cell,
+.hours-cell,
+.card-value {
+    transition: color 50ms ease, background 50ms ease;
+}
+
+/* ============================================================
+   ATTENTION - 500-800ms with bounce
+   Errors, alerts, important state changes
+   ============================================================ */
+
+/* Toast notification - 600ms bounce */
+.toast,
+.toast.show {
+    animation: toastBounceIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes toastBounceIn {
+    from { opacity: 0; transform: translateX(100%) scale(0.8); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* FAB alert pulse - 800ms */
+.fab-alert {
+    animation: fabPulse 800ms ease-in-out infinite;
+}
+
+@keyframes fabPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(220, 53, 69, 0.6); }
+}
+
+/* Delete button shake - 500ms */
+.remove-btn:hover,
+.todo-remove:hover,
+.week-action-btn[title="Delete Week"]:hover {
+    animation: shake 500ms ease-in-out;
+    color: var(--th-accent-danger);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-2px) rotate(-2deg); }
+    40% { transform: translateX(2px) rotate(2deg); }
+    60% { transform: translateX(-1px) rotate(-1deg); }
+    80% { transform: translateX(1px) rotate(1deg); }
+}
+
+/* RTO confirmation sparkle - 500ms */
+.day-header.rto-confirmed {
+    animation: confirmSparkle 500ms ease-out;
+}
+
+@keyframes confirmSparkle {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.6); }
+    50% { box-shadow: 0 0 15px 5px rgba(76, 175, 80, 0.3); }
+    100% { box-shadow: none; }
+}
+
+/* Todo checkbox bounce - 500ms */
+.todo-checkbox {
+    transition: transform 50ms ease;
+}
+
+.todo-checkbox:checked {
+    animation: checkBounce 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkBounce {
+    0% { transform: scale(0.8); }
+    40% { transform: scale(1.3); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1.1); }
+}
+
+/* Week selection pulse - 500ms */
+.week-item-clean.active {
+    animation: weekPulse 500ms ease-out;
+}
+
+@keyframes weekPulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); }
+    100% { box-shadow: none; }
+}
+
+/* Save button success - 600ms */
+.save-btn {
+    transition: all 50ms ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.save-btn.saved {
+    background: var(--th-accent-success) !important;
+    animation: savePop 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.save-btn.saved::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    animation: checkPop 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes savePop {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes checkPop {
+    from { transform: scale(0) rotate(-45deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ============================================================
+   STAGGER - 50ms between items
+   Lists, grids, sequential reveals
+   ============================================================ */
+
+/* Header cards stagger */
+.info-card,
+.week-selection-card {
+    animation: cardPopIn 250ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.info-card:nth-child(1) { animation-delay: 0ms; }
+.info-card:nth-child(2) { animation-delay: 50ms; }
+.info-card:nth-child(3) { animation-delay: 100ms; }
+
+@keyframes cardPopIn {
+    from { opacity: 0; transform: translateY(15px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Week items stagger */
+.week-item-clean {
+    animation: weekSlideIn 250ms ease-out both;
+}
+
+.week-item-clean:nth-child(1) { animation-delay: 0ms; }
+.week-item-clean:nth-child(2) { animation-delay: 50ms; }
+.week-item-clean:nth-child(3) { animation-delay: 100ms; }
+.week-item-clean:nth-child(4) { animation-delay: 150ms; }
+.week-item-clean:nth-child(5) { animation-delay: 200ms; }
+.week-item-clean:nth-child(6) { animation-delay: 250ms; }
+
+@keyframes weekSlideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Activity rows stagger */
+.activity-row {
+    animation: slideInRow 250ms ease-out both;
+}
+
+.activity-row:nth-child(1) { animation-delay: 0ms; }
+.activity-row:nth-child(2) { animation-delay: 50ms; }
+.activity-row:nth-child(3) { animation-delay: 100ms; }
+.activity-row:nth-child(4) { animation-delay: 150ms; }
+.activity-row:nth-child(5) { animation-delay: 200ms; }
+.activity-row:nth-child(6) { animation-delay: 250ms; }
+.activity-row:nth-child(7) { animation-delay: 300ms; }
+.activity-row:nth-child(8) { animation-delay: 350ms; }
+
+@keyframes slideInRow {
+    from { opacity: 0; transform: translateX(-15px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Todo items stagger */
+.todo-item {
+    animation: todoFadeUp 250ms ease-out both;
+}
+
+.todo-item:nth-child(1) { animation-delay: 0ms; }
+.todo-item:nth-child(2) { animation-delay: 50ms; }
+.todo-item:nth-child(3) { animation-delay: 100ms; }
+.todo-item:nth-child(4) { animation-delay: 150ms; }
+.todo-item:nth-child(5) { animation-delay: 200ms; }
+.todo-item:nth-child(6) { animation-delay: 250ms; }
+.todo-item:nth-child(7) { animation-delay: 300ms; }
+.todo-item:nth-child(8) { animation-delay: 350ms; }
+.todo-item:nth-child(9) { animation-delay: 400ms; }
+.todo-item:nth-child(10) { animation-delay: 450ms; }
+
+@keyframes todoFadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sprint management items stagger */
+.sprint-management-item {
+    animation: sprintItemSlide 250ms ease-out both;
+}
+
+.sprint-management-item:nth-child(1) { animation-delay: 0ms; }
+.sprint-management-item:nth-child(2) { animation-delay: 50ms; }
+.sprint-management-item:nth-child(3) { animation-delay: 100ms; }
+.sprint-management-item:nth-child(4) { animation-delay: 150ms; }
+.sprint-management-item:nth-child(5) { animation-delay: 200ms; }
+.sprint-management-item:nth-child(6) { animation-delay: 250ms; }
+
+@keyframes sprintItemSlide {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* XM rows stagger */
+.xm-row {
+    animation: xmFadeIn 250ms ease-out both;
+}
+
+.xm-row:nth-child(1) { animation-delay: 0ms; }
+.xm-row:nth-child(2) { animation-delay: 50ms; }
+.xm-row:nth-child(3) { animation-delay: 100ms; }
+.xm-row:nth-child(4) { animation-delay: 150ms; }
+.xm-row:nth-child(5) { animation-delay: 200ms; }
+
+@keyframes xmFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Week preview cascade in modals */
+#qsWeekList div,
+#usWeekList div,
+#createSprintWeekList div {
+    animation: previewCascade 250ms ease-out both;
+}
+
+#qsWeekList div:nth-child(1), #usWeekList div:nth-child(1), #createSprintWeekList div:nth-child(1) { animation-delay: 0ms; }
+#qsWeekList div:nth-child(2), #usWeekList div:nth-child(2), #createSprintWeekList div:nth-child(2) { animation-delay: 50ms; }
+#qsWeekList div:nth-child(3), #usWeekList div:nth-child(3), #createSprintWeekList div:nth-child(3) { animation-delay: 100ms; }
+#qsWeekList div:nth-child(4), #usWeekList div:nth-child(4), #createSprintWeekList div:nth-child(4) { animation-delay: 150ms; }
+#qsWeekList div:nth-child(5), #usWeekList div:nth-child(5), #createSprintWeekList div:nth-child(5) { animation-delay: 200ms; }
+
+@keyframes previewCascade {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   MICROINTERACTIONS
+   ============================================================ */
+
+/* + New Sprint button - icon rotation + ripple */
+.new-week-btn {
+    position: relative;
+    overflow: hidden;
+    transition: background 50ms ease;
+}
+
+.new-week-btn .btn-icon {
+    display: inline-block;
+    transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.new-week-btn:hover .btn-icon {
+    transform: rotate(90deg);
+}
+
+.new-week-btn:active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: inherit;
+    animation: ripple 500ms ease-out;
+}
+
+@keyframes ripple {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(2.5); opacity: 0; }
+}
+
+/* Time input underline grow */
+.start-time:focus,
+.end-time:focus {
+    border-bottom-color: var(--color-primary);
+}
+
+/* Progress bar shimmer */
+.progress-fill,
+#weekProgressFill {
+    position: relative;
+    overflow: hidden;
+    transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-fill::after,
+#weekProgressFill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: progressShimmer 2s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Card flip */
+.card-flip-inner {
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Number counter */
+.card-value,
+.primary-value {
+    animation: countUp 250ms ease-out;
+}
+
+@keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ============================================================
+   LOADING OVERLAY
+   ============================================================ */
+
+.loading-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 250ms ease;
+    pointer-events: none;
+}
+
+.loading-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loader-container {
+    --uib-size: 45px;
+    --uib-color: var(--th-accent-primary, #2E5E99);
+    --uib-speed: 1.75s;
+    --uib-bg-opacity: .1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: var(--uib-size);
+    width: var(--uib-size);
+    transform: rotate(45deg);
+    animation: loader-rotate calc(var(--uib-speed) * 2) ease-in-out infinite;
+}
+
+.loader-half {
+    --uib-half-size: calc(var(--uib-size) * 0.435);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--uib-half-size);
+    height: var(--uib-half-size);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.loader-half:first-child {
+    top: 8.25%;
+    left: 8.25%;
+    border-radius: 50% 50% calc(var(--uib-size) / 15);
+}
+
+.loader-half:last-child {
+    bottom: 8.25%;
+    right: 8.25%;
+    transform: rotate(180deg);
+    align-self: flex-end;
+    border-radius: 50% 50% calc(var(--uib-size) / 15);
+}
+
+.loader-half::before {
+    content: '';
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--uib-color);
+    opacity: var(--uib-bg-opacity);
+    transition: background-color 0.3s ease;
+}
+
+.loader-half::after {
+    content: '';
+    position: relative;
+    z-index: 1;
+    display: block;
+    background-color: var(--uib-color);
+    height: 100%;
+    transform: rotate(45deg) translate(-3%, 50%) scaleX(1.2);
+    width: 100%;
+    transform-origin: bottom right;
+    border-radius: 0 0 calc(var(--uib-size) / 20) 0;
+    animation: loader-flow calc(var(--uib-speed) * 2) linear infinite both;
+    transition: background-color 0.3s ease;
+}
+
+.loader-half:last-child::after {
+    animation-delay: calc(var(--uib-speed) * -1);
+}
+
+@keyframes loader-flow {
+    0% { transform: rotate(45deg) translate(-3%, 50%) scaleX(1.2); }
+    30% { transform: rotate(45deg) translate(115%, 50%) scaleX(1.2); }
+    30.001%, 50% { transform: rotate(0deg) translate(-85%, -85%) scaleX(1); }
+    80%, 100% { transform: rotate(0deg) translate(0%, 0%) scaleX(1); }
+}
+
+@keyframes loader-rotate {
+    0%, 30% { transform: rotate(45deg); }
+    50%, 80% { transform: rotate(225deg); }
+    100% { transform: rotate(405deg); }
+}
+
+.loading-overlay .loading-text {
+    margin-top: 20px;
+    color: var(--th-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ============================================================
+   ACCESSIBILITY - Reduce motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .folding-squares .sq {
+        animation: none;
+        opacity: 0.6;
+    }
+    .folding-squares .sq:nth-child(1) { opacity: 1; }
+}

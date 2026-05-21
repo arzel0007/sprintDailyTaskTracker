@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "XM Timesheet Auto-Fill",
+  "version": "1.0.0",
+  "description": "Auto-fills XM timesheet hours from Personal Daily Tracker",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.inforcloudsuite.com/*"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

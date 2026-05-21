@@ -1,0 +1,425 @@
+/* ============================================= */
+/* RESPONSIVE DESIGN - Cross-Platform Support    */
+/* ============================================= */
+
+/* ===== TABLET (≤1024px) ===== */
+@media (max-width: 1024px) {
+    .week-controls {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .week-display-card {
+        grid-column: span 2;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .container.shifted {
+        margin-left: 0;
+    }
+
+    .sidebar.open ~ .main-content {
+        margin-left: 0;
+    }
+
+    /* Overlay sidebar on tablet */
+    .sidebar.open {
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ===== MOBILE (≤768px) ===== */
+@media (max-width: 768px) {
+    /* Header cards stack vertically */
+    .week-controls {
+        grid-template-columns: 1fr !important;
+    }
+
+    .week-display-card {
+        grid-column: span 1;
+    }
+
+    .week-info.enhanced,
+    .week-display-card,
+    .info-card {
+        height: auto !important;
+        min-height: unset !important;
+    }
+
+    /* Calendar grid: 2 columns on mobile landscape */
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+    }
+
+    .day-column {
+        min-height: 250px;
+    }
+
+    /* Content padding */
+    .content {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 10px 15px;
+    }
+
+    /* Sidebar overlay */
+    .container.shifted {
+        margin-left: 0 !important;
+    }
+
+    .sidebar {
+        width: 260px;
+    }
+
+    .sidebar.open {
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+        z-index: 2000;
+    }
+
+    /* Sidebar backdrop */
+    .sidebar.open::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 260px;
+        width: calc(100vw - 260px);
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: -1;
+    }
+
+    /* Header adjustments */
+    .datetime-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .datetime-display {
+        font-size: 11px;
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    #pageTitle {
+        font-size: 18px !important;
+    }
+
+    /* Summary cards */
+    .week-summary {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Sprint btn row */
+    .sprint-btn-row {
+        flex-direction: column;
+    }
+
+    .sprint-btn-row .update-sprint-btn,
+    .sprint-btn-row .sprint-duration {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* XM table scroll */
+    .premium-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Wellness form */
+    .wellness-form-row {
+        flex-direction: column;
+    }
+
+    .wellness-field {
+        min-width: 100% !important;
+    }
+
+    /* Reporting cards */
+    .analytics-cards {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Modals */
+    .modal-content {
+        width: 95% !important;
+        margin: 10px auto !important;
+        max-height: 90vh;
+    }
+
+    /* Floating buttons */
+    .fab-search {
+        bottom: 20px;
+        right: 15px;
+        height: 48px;
+        width: 48px;
+    }
+
+    .fab-search:hover {
+        width: 48px;
+    }
+
+    .fab-text {
+        display: none;
+    }
+
+    /* Announcement banner */
+    .announcement-text {
+        font-size: 11px;
+    }
+
+    /* Totals grid */
+    .totals-grid {
+        flex-wrap: wrap;
+    }
+
+    /* Dev spend table */
+    .devspend-table {
+        font-size: 10px;
+    }
+
+    .devspend-table th,
+    .devspend-table td {
+        padding: 6px 4px;
+    }
+
+    /* Search modal */
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-results-table {
+        font-size: 11px;
+    }
+
+    .search-results-table th,
+    .search-results-table td {
+        padding: 8px 6px;
+    }
+}
+
+/* ===== SMALL MOBILE (≤480px) ===== */
+@media (max-width: 480px) {
+    .calendar-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .day-column {
+        min-height: 200px;
+    }
+
+    .day-header {
+        min-height: auto !important;
+    }
+
+    .week-summary-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .summary-bar-metrics {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sprint-dates {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .date-separator {
+        display: none;
+    }
+
+    .rto-checkboxes {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Todo items */
+    .todo-main {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .todo-row {
+        flex-direction: column;
+    }
+}
+
+/* ===== CROSS-BROWSER FIXES ===== */
+
+/* Safari date input fix */
+input[type="date"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    min-height: 36px;
+}
+
+/* Firefox date picker */
+input[type="date"]::-moz-calendar-picker-indicator {
+    display: block;
+}
+
+/* Safari flexbox gap fallback */
+@supports not (gap: 12px) {
+    .wellness-form-row > * + * {
+        margin-left: 12px;
+    }
+
+    .sprint-btn-row > * + * {
+        margin-left: 10px;
+    }
+}
+
+/* Touch-friendly tap targets (minimum 44px) */
+@media (pointer: coarse) {
+    .add-activity-btn,
+    .nav-item,
+    .dropdown-item,
+    .todo-checkbox,
+    .remove-btn,
+    .wellness-add-btn,
+    .wellness-delete-btn,
+    .wellness-today-btn,
+    .toggle-weeks-btn,
+    .new-week-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .activity-input,
+    .start-time,
+    .end-time,
+    .form-input,
+    select {
+        min-height: 44px;
+        font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+
+    /* Larger context menu items for touch */
+    .context-menu-item,
+    .context-item {
+        padding: 12px 16px;
+        min-height: 44px;
+    }
+}
+
+/* ===== TOUCH CONTEXT MENU ALTERNATIVE ===== */
+/* Long-press visual feedback */
+.activity-row {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.activity-row.long-press-active {
+    background: var(--th-accent-info) !important;
+    transform: scale(0.98);
+    transition: transform 0.15s ease;
+}
+
+/* Touch action sheet (replaces context menu on mobile) */
+.touch-action-sheet {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--th-bg-card);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10003;
+    padding: 12px 0;
+    animation: sheetSlideUp 200ms ease-out;
+}
+
+.touch-action-sheet.show {
+    display: block;
+}
+
+.touch-action-sheet-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--th-border-default);
+    border-radius: 2px;
+    margin: 0 auto 12px;
+}
+
+.touch-action-sheet-item {
+    padding: 16px 24px;
+    font-size: 16px;
+    color: var(--th-text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.touch-action-sheet-item:active {
+    background: var(--th-bg-section);
+}
+
+.touch-action-sheet-cancel {
+    border-top: 1px solid var(--th-border-default);
+    margin-top: 8px;
+    padding-top: 16px;
+    color: var(--th-accent-danger);
+    font-weight: 600;
+}
+
+.touch-action-sheet-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10002;
+}
+
+.touch-action-sheet-backdrop.show {
+    display: block;
+}
+
+@keyframes sheetSlideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .sidebar,
+    .fab-search,
+    .fab-alert,
+    .hamburger-btn,
+    .add-activity-btn,
+    .announcement-banner,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .container.shifted {
+        margin-left: 0 !important;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+    }
+}

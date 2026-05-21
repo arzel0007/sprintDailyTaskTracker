@@ -1,0 +1,104 @@
+/* To-Do Smart Filtering Enhancement */
+
+/* Header filter pills */
+.todos-header-filters {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.filter-pill {
+    padding: 4px 12px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.filter-pill.active {
+    background: white;
+    color: var(--th-accent-primary);
+}
+
+/* Legacy filter section (hidden) */
+.todos-filter-section { display: none; }
+
+/* Week indicator badge */
+.todo-week-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--th-accent-warning-bg);
+    color: var(--th-accent-warning-border);
+    margin-left: 8px;
+}
+
+.todo-week-badge.current-week {
+    background: var(--th-accent-success-bg);
+    color: var(--th-accent-success-dark);
+}
+
+.todo-week-badge.previous-week {
+    background: var(--th-accent-danger-bg);
+    color: var(--th-accent-danger-dark);
+}
+
+/* To-Do Context Menu */
+.todo-context-menu {
+    position: fixed;
+    background: var(--th-bg-card);
+    border: 1px solid var(--th-border-default);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 99999;
+    min-width: 180px;
+    display: none;
+}
+
+.todo-context-menu.show {
+    display: block;
+}
+
+.context-menu-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--th-text-primary);
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.context-menu-item:hover {
+    background: var(--th-bg-section);
+}
+
+.context-menu-item:first-child {
+    border-radius: 6px 6px 0 0;
+}
+
+.context-menu-item:last-child {
+    border-radius: 0 0 6px 6px;
+}
+
+.context-menu-divider {
+    height: 1px;
+    background: var(--th-border-default);
+    margin: 4px 0;
+}
+
+.context-menu-icon {
+    font-size: 14px;
+}

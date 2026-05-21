@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="16" fill="#1976d2"/>
+  <text x="64" y="80" font-size="60" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold">XM</text>
+  <text x="64" y="110" font-size="20" text-anchor="middle" fill="#bbdefb" font-family="Arial">⚡ fill</text>
+</svg>

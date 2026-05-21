@@ -1,0 +1,402 @@
+/* Unified Header Cards Design - FIXED HEIGHT WHEN COLLAPSED */
+.week-controls {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px;
+    padding: 20px 30px;
+    transition: all 0.3s ease;
+    align-items: start;
+}
+
+.container.shifted .week-controls {
+    gap: 12px;
+    padding: 20px 20px;
+}
+
+/* ALL CARDS - EXACT SAME BASE STYLING */
+.info-card,
+.week-info.enhanced,
+.week-display-card {
+    background: var(--th-bg-card);
+    border: 1px solid var(--th-border-default);
+    border-radius: var(--th-radius-lg);
+    box-shadow: var(--th-shadow-sm);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FIXED HEIGHT for all cards */
+.week-info.enhanced,
+.week-display-card {
+    height: 245px;
+}
+
+/* Card 2 - same height */
+.info-card {
+    height: 245px;
+}
+
+.info-card:hover,
+.week-info.enhanced:hover,
+.week-display-card:hover {
+    box-shadow: var(--th-shadow-md);
+    transform: var(--th-hover-lift);
+}
+
+/* Card 1: Sprint Info */
+.week-info.enhanced {
+    padding: 0;
+    overflow: hidden;
+    background: var(--th-bg-card) !important;
+    min-width: 0;
+}
+
+.flip-card-front,
+.flip-card-back {
+    padding: 20px;
+    height: 100%;
+    background: var(--th-bg-card) !important;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Card 2: Week Selection */
+.week-selection-card {
+    padding: 20px;
+    overflow: hidden;
+}
+
+.card-header-simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--th-bg-section);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    font-size: 20px;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--th-text-primary);
+}
+
+.new-week-btn {
+    background: var(--th-accent-primary);
+    color: var(--th-text-inverse);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.new-week-btn:hover {
+    background: var(--th-accent-hover);
+    transform: translateY(-1px);
+}
+
+.sprint-row {
+    margin-bottom: 12px;
+}
+
+.sprint-select-compact {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid var(--th-border-default);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--th-text-primary);
+    background: var(--th-bg-card);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sprint-select-compact:focus {
+    outline: none;
+    border-color: var(--th-accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+}
+
+.sprint-dates-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    gap: 12px;
+}
+
+.sprint-dates-label {
+    font-size: 11px;
+    color: var(--th-text-muted);
+    font-style: italic;
+    flex: 1;
+}
+
+.current-week-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--th-accent-primary);
+    background: var(--th-accent-info);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* Weeks section - expandable */
+.weeks-section {
+    margin-top: auto;
+}
+
+.week-dropdown-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--th-border-default);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: var(--th-font-primary);
+    background: var(--th-bg-section);
+    color: var(--th-text-muted);
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: auto;
+}
+
+.week-dropdown-select:focus {
+    outline: none;
+    border-color: var(--th-accent-primary);
+    color: var(--th-text-primary);
+    font-style: normal;
+}
+
+.week-dropdown-select:hover {
+    border-color: var(--th-accent-primary);
+}
+
+.weeks-container {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.weeks-container.collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+.weeks-container.expanded {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.week-item-compact {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background: var(--th-bg-section);
+    border-radius: 6px;
+    border-left: 3px solid var(--th-border-default);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 12px;
+}
+
+.week-item-compact:hover {
+    background: var(--th-accent-info);
+    border-left-color: var(--th-accent-primary);
+    transform: translateX(2px);
+}
+
+.week-item-compact.active {
+    background: var(--th-accent-info);
+    border-left-color: var(--th-accent-primary);
+    font-weight: 600;
+}
+
+.week-date-range {
+    color: var(--th-text-primary);
+    font-weight: 500;
+}
+
+.week-label-small {
+    color: var(--th-text-muted);
+    font-size: 10px;
+    margin-left: 8px;
+}
+
+.toggle-weeks-btn {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    background: var(--th-bg-section);
+    border: 1px solid var(--th-border-default);
+    border-radius: 6px;
+    color: var(--th-text-primary);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.toggle-weeks-btn:hover {
+    background: var(--th-accent-info);
+    border-color: var(--th-accent-primary);
+    color: var(--th-accent-primary);
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.toggle-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.no-sprint-message {
+    text-align: center;
+    color: var(--th-text-muted);
+    font-size: 12px;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Card 3: Current Week - Match card 1 exactly */
+.week-display-card {
+    padding: 20px;
+}
+
+.week-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--th-bg-section);
+}
+
+.week-icon {
+    font-size: 20px;
+}
+
+.week-info-text {
+    flex: 1;
+}
+
+.week-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--th-text-primary);
+    margin-bottom: 4px;
+}
+
+.week-counter {
+    font-size: 13px;
+    color: var(--th-text-primary);
+    font-weight: 500;
+}
+
+.week-num,
+.total-weeks {
+    font-weight: 700;
+    color: var(--th-accent-primary);
+}
+
+.week-details {
+    margin-bottom: 16px;
+}
+
+.week-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 12px;
+}
+
+.detail-label {
+    color: var(--th-text-muted);
+}
+
+.detail-value {
+    color: var(--th-text-primary);
+    font-weight: 500;
+}
+
+.week-progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.mini-progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--th-bg-section);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mini-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--th-accent-primary) 0%, var(--th-accent-hover) 100%);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+.week-percentage {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--th-accent-primary);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .week-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation */
+.week-item-compact {
+    animation: slideInWeek 0.3s ease-out backwards;
+}
+
+.week-item-compact:nth-child(1) { animation-delay: 0.05s; }
+.week-item-compact:nth-child(2) { animation-delay: 0.1s; }
+.week-item-compact:nth-child(3) { animation-delay: 0.15s; }
+.week-item-compact:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes slideInWeek {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
